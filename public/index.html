@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python Type Racer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🏁 Python Type Racer</h1>
+
+  <!-- Экран входа -->
+  <section id="screen-join" class="screen">
+    <div class="card">
+      <label>Твой ник</label>
+      <input id="nick" maxlength="16" placeholder="Гонщик" autocomplete="off">
+      <button id="btn-create">Создать гонку</button>
+      <div class="divider">или</div>
+      <label>Код комнаты</label>
+      <input id="join-code" maxlength="5" placeholder="ABCDE" autocomplete="off">
+      <button id="btn-join">Присоединиться</button>
+      <p id="join-error" class="error"></p>
+    </div>
+  </section>
+
+  <!-- Экран игры -->
+  <section id="screen-game" class="screen hidden">
+    <div id="lobby">
+      <div class="card">
+        <p>Код комнаты — отправь друзьям:</p>
+        <div id="room-code"></div>
+        <ul id="lobby-players"></ul>
+        <button id="btn-start" class="hidden">Старт гонки</button>
+        <p id="lobby-hint">Ждём, пока создатель начнёт гонку…</p>
+      </div>
+    </div>
+
+    <div id="race" class="hidden">
+      <div id="hud">
+        <span id="timer">3:00</span>
+        <span id="place"></span>
+        <span id="wpm">0 зн/мин</span>
+        <span id="errors">ошибок: 0</span>
+      </div>
+      <div id="track-wrap">
+        <canvas id="track-canvas"></canvas>
+        <div id="countdown" class="hidden"></div>
+      </div>
+      <div id="phrase-window">
+        <div id="phrase-counter"></div>
+        <div id="phrase-current"></div>
+        <div id="phrase-next"></div>
+      </div>
+      <div id="input-window"><div id="input-line"></div></div>
+      <p class="hint">Печатай фразу в поле ниже. Ошибки не принимаются, русская раскладка игнорируется. Скобки и кавычки можно ставить парой и возвращаться внутрь стрелками ← →.</p>
+    </div>
+
+    <div id="screen-results" class="hidden">
+      <div class="card">
+        <h2>Результаты гонки</h2>
+        <table id="results-table">
+          <thead><tr><th>#</th><th>Ник</th><th>Скорость</th><th>+Очки</th><th>Всего</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <button id="btn-next" class="hidden">Следующая гонка</button>
+        <p id="results-hint">Ждём, пока создатель запустит следующую гонку…</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>

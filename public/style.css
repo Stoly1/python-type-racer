@@ -1,0 +1,188 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #0f1420;
+  color: #e8ecf4;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+}
+
+h1 { margin-bottom: 14px; font-size: 24px; }
+
+.hidden { display: none !important; }
+.screen { width: 100%; max-width: 1100px; }
+
+.card {
+  background: #1a2233;
+  border: 1px solid #2a3550;
+  border-radius: 14px;
+  padding: 24px;
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label { font-size: 14px; color: #9aa7c2; }
+
+input {
+  background: #0f1420;
+  border: 1px solid #2a3550;
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: #e8ecf4;
+  font-size: 16px;
+  outline: none;
+}
+input:focus { border-color: #4c7dff; }
+
+button {
+  background: #4c7dff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: #3b6ae0; }
+
+.divider { text-align: center; color: #5a6685; font-size: 13px; }
+.error { color: #ff6b6b; font-size: 14px; min-height: 18px; }
+
+#room-code {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  text-align: center;
+  color: #ffd54a;
+  padding: 8px;
+  background: #0f1420;
+  border-radius: 10px;
+}
+
+#lobby-players { list-style: none; }
+#lobby-players li {
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  background: #0f1420;
+  display: flex;
+  justify-content: space-between;
+}
+#lobby-hint, #results-hint, .hint { color: #5a6685; font-size: 13px; text-align: center; }
+
+/* HUD */
+#hud {
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+#timer { color: #ffd54a; font-variant-numeric: tabular-nums; }
+#place { color: #4caf50; }
+
+/* Трек */
+#track-wrap {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #2a3550;
+  margin-bottom: 12px;
+}
+#track-canvas {
+  display: block;
+  width: 100%;
+  height: 480px;
+}
+
+/* Обратный отсчёт поверх трека */
+#countdown {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 110px;
+  font-weight: 800;
+  color: #ffd54a;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+/* Окно с текущей фразой */
+#phrase-window {
+  background: #1a2233;
+  border: 1px solid #2a3550;
+  border-radius: 12px;
+  padding: 16px 24px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+#phrase-counter { font-size: 13px; color: #5a6685; margin-bottom: 6px; }
+#phrase-current {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 32px;
+  font-weight: 700;
+  color: #ffd54a;
+  min-height: 42px;
+  white-space: pre;
+}
+#phrase-next {
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 16px;
+  color: #5a6685;
+  min-height: 20px;
+  margin-top: 6px;
+  white-space: pre;
+}
+
+/* Поле ввода */
+#input-window {
+  background: #0f1420;
+  border: 1px solid #2a3550;
+  border-radius: 12px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 26px;
+  color: #e8ecf4;
+  margin-bottom: 8px;
+  white-space: pre;
+}
+#input-window.flash { animation: shake 0.15s; border-color: #e53935; }
+@keyframes shake {
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+#input-line .jump { color: #ffd54a; } /* парный символ, поставленный «вперёд» */
+#input-line .cur {
+  background: #ffd54a;
+  border-radius: 4px;
+  animation: blink 0.9s steps(1) infinite;
+}
+
+/* Результаты */
+#screen-results {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+#results-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+#results-table th, #results-table td { padding: 8px 6px; text-align: left; }
+#results-table thead { color: #5a6685; font-size: 13px; }
+#results-table tr.me td { color: #ffd54a; font-weight: 700; }
